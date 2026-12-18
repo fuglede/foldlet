@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Foldlet · EPUB to booklet PDF</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="fflate.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="brand"><svg width="35" height="34" viewBox="0 0 35 34" fill="currentColor"><path d="M1 7l14 5v21L1 27zM18 12l16-6v21l-16 6zM5 1l11 6 13-6v5l-13 5L5 6z"/></svg>Foldlet</div>
+<button id="help"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Printing guide</button></header>
+<main>
+<h1>EPUB to <em>booklet</em></h1>
+<p class="intro">Turn your ebook into a PDF ready to print, fold and read.</p>
+<div class="panel">
+<section id="drop">
+<div id="start">
+<img src="book.svg" width="216" height="140" alt="">
+<h2>Drop your EPUB here</h2>
+<p>or select a file from your device</p>
+<button class="primary" id="browse"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Choose EPUB</button>
+</div>
+<input hidden id="file" type="file" accept=".epub,application/epub+zip">
+<div id="busy" hidden><div class="spinner"></div><h2 id="task">Reading book…</h2><progress id="progress"></progress><br><button class="minor" id="cancel">Cancel</button></div>
+<div id="ready" hidden><img id="cover" alt="First page"><h2 id="name"></h2><p id="details"></p>
+<a class="primary" id="download" download><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
+<button class="minor" id="reset">Choose another EPUB</button></div>
+<div role="alert" id="error"></div>
+</section>
+<label><input type="checkbox" id="skip" checked>Remove background-only pages</label>
+</div>
+<div class="spec"><span>A4 landscape</span><i></i><span>Double-sided</span><i></i><span>Short-edge flip</span></div>
+<p class="private"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Your files stay on this device.</p>
+</main>
+<dialog id="guide"><button id="close" aria-label="Close">×</button><h2>Printing guide</h2><p>The PDF already puts two booklet pages on each side of a sheet. Some pages may be blank so each sheet folds into four pages.</p>
+<ol><li>Select <b>A4 landscape</b> and <b>actual size (100%)</b>.</li><li>Print <b>double-sided</b> and flip on the <b>short edge</b>.</li><li>Choose <b>one PDF page per side</b>. Leave your printer’s booklet setting off.</li><li>Nest the sheets in order with the cover on the outside. Fold the stack down the middle.</li></ol></dialog>
+<div id="live" role="status"></div>
+</body></html>
