@@ -242,6 +242,6 @@ async function convert(file){
   }catch(err){
     if(token!==generation)return;
     console.error(err);
-    state('start',err.constructor===Error && !err.code?err.message:'Could not read this file. Try a valid, DRM-free EPUB in Chromium.');
+    state('start',err.constructor===Error && !err.code?err.message:'Could not read this file. Try a valid, DRM-free EPUB.');
   }
 }
