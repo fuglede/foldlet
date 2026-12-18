@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N6SFIz+MCcq2fuyuVoWSe0wv8eF/HPQG47IdfR/a5CA=' 'sha256-MNmFxAJpg2gWxpudvihsRxcrRa6dB0JzsB25lF9phqs=' 'sha256-RtmTp4DRdpFDnuvxwoebuhbN3mCnRV1+2kRO8gclWSM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N6SFIz+MCcq2fuyuVoWSe0wv8eF/HPQG47IdfR/a5CA=' 'sha256-MNmFxAJpg2gWxpudvihsRxcrRa6dB0JzsB25lF9phqs=' 'sha256-GQ6dgBf85emJ2xasE6wz1g3s6BotrQbYOduFRxezisE=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Foldlet · EPUB to booklet PDF</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#282720;--red:#c53b23;--mute:#68685f;--line:#dedbd1}
@@ -344,7 +344,7 @@ async function convert(file){
   }catch(err){
     if(token!==generation)return;
     console.error(err);
-    state('start',err.constructor===Error && !err.code?err.message:'Could not read this file. Try a valid, DRM-free EPUB in Chromium.');
+    state('start',err.constructor===Error && !err.code?err.message:'Could not read this file. Try a valid, DRM-free EPUB.');
   }
 }
 </script></body></html>
